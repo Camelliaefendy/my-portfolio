@@ -1,5 +1,4 @@
 import { motion } from "framer-motion"
-import { useNavigate } from "react-router-dom"
 import SkillsSection from "../components/SkillsSection"
 import ExperienceSection from "../components/ExperienceSection"
 import PortfolioSection from "../components/PortfolioSection"
@@ -7,7 +6,7 @@ import { FaLinkedinIn, FaInstagram, FaWhatsapp } from "react-icons/fa"
 import About from "../components/About"
 
 export default function Landing() {
-  const navigate = useNavigate()
+ 
 
   return (
     <div className="relative min-h-screen overflow-hidden font-monserrat">
