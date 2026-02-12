@@ -4,8 +4,13 @@ import ExperienceSection from "../components/ExperienceSection"
 import PortfolioSection from "../components/PortfolioSection"
 import { FaLinkedinIn, FaInstagram, FaWhatsapp } from "react-icons/fa"
 import About from "../components/About"
+import { useState } from "react"
+import { FaBars, FaTimes } from "react-icons/fa"
+
 
 export default function Landing() {
+  const [isOpen, setIsOpen] = useState(false)
+
  
 
   return (
@@ -15,18 +20,46 @@ export default function Landing() {
       <div className="absolute -top-40 -right-40 w-[500px] h-[500px] bg-pink-300/30 rounded-full blur-3xl z-0" />
       <div className="absolute -top-1/3 -left-40 w-[400px] h-[400px] bg-[var(--maroon)]/30 rounded-full blur-3xl z-0" />
 
-      {/* HEADER */}
-      <header className="fixed top-0 w-full z-50 px-6 py-4 flex items-center justify-between backdrop-blur-md">
-        <span className="font-bold text-[var(--maroon)]">CE</span>
-        <nav className="flex gap-6 text-sm text-[var(--maroon)]">
-          <a href="#about">About</a>
-          <a href="#projects">Projects</a>
-          <a href="#skills">Skills</a>
-          <a href="#experience">Experience</a>
-          <a href="#contact">Contact</a>
-          
-        </nav>
-      </header>
+      <header className="fixed top-0 w-full z-50 backdrop-blur-md">
+  <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    
+    <span className="font-bold text-[var(--maroon)]">
+      CE
+    </span>
+
+    {/* Desktop Nav */}
+    <nav className="hidden md:flex gap-8 text-sm text-[var(--maroon)]">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    {/* Mobile Button */}
+    <button
+      onClick={() => setIsOpen(!isOpen)}
+      className="md:hidden text-[var(--maroon)] text-xl"
+    >
+      {isOpen ? <FaTimes /> : <FaBars />}
+    </button>
+  </div>
+
+  {/* Mobile Menu */}
+  {isOpen && (
+    <div className="md:hidden bg-white/80 backdrop-blur-lg px-6 pb-6">
+      <div className="flex flex-col gap-4 text-[var(--maroon)] text-sm">
+        <a href="#about" onClick={() => setIsOpen(false)}>About</a>
+        <a href="#projects" onClick={() => setIsOpen(false)}>Projects</a>
+        <a href="#skills" onClick={() => setIsOpen(false)}>Skills</a>
+        <a href="#experience" onClick={() => setIsOpen(false)}>Experience</a>
+        <a href="#contact" onClick={() => setIsOpen(false)}>Contact</a>
+      </div>
+    </div>
+  )}
+</header>
+
+
 
 
       
